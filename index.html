@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>魔道祖師人物關係網絡分析｜SNA Network Explorer</title>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/vis-network@9.1.9/dist/vis-network.min.js"></script>
+<script defer src="assets/network.js"></script>
+</head>
+<body>
+<header><h1>SNA Network Explorer</h1><span>李旻昕（412000902）</span></header>
+<main>
+  <div class="intro"><h2>魔道祖師人物關係網絡分析</h2>
+  <p>無向網絡 · 42 個節點 · 78 條邊</p></div>
+  
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <span>節點數 Nodes</span>
+            <strong id="live-node-count">
+                42
+            </strong>
+        </div>
+
+        <div class="stat-card">
+            <span>連線數 Edges</span>
+            <strong id="live-edge-count">
+                78
+            </strong>
+        </div>
+
+        <div class="stat-card">
+            <span>網絡類型</span>
+            <strong>無向網絡</strong>
+        </div>
+
+    </div>
+    <div class="workspace">
+    <aside class="controls">
+<div class="filter-panel">
+
+    <h3>網絡過濾</h3>
+
+    <label>最低節點連接數（Degree）</label>
+    <input id="min-degree" type="number"
+           min="0" step="1" value="0">
+
+    <label>最低邊權重（Weight）</label>
+    <input id="min-weight" type="number"
+           step="any" placeholder="不限">
+
+    <label class="check-label">
+        <input id="remove-isolates" type="checkbox">
+        移除孤立節點
+    </label>
+
+    <div class="button-group">
+        <button id="apply-filter">套用過濾</button>
+        <button id="reset-filter">重設</button>
+    </div>
+
+    <p class="help" id="filter-message">
+        尚未套用過濾條件
+    </p>
+
+</div>
+
+<div class="divider"></div>
+
+<div class="appearance-panel">
+
+    <h3>外觀設定</h3>
+
+    <label>網站主題</label>
+    <select id="theme-select">
+        <option value="light">簡約淺色</option>
+        <option value="dark">深色模式</option>
+        <option value="purple">夢幻紫色</option>
+    </select>
+
+    <label>自訂節點顏色</label>
+    <input id="node-color" type="color"
+           value="#648fbd">
+
+    <label class="check-label">
+        <input id="custom-node-color" type="checkbox">
+        啟用統一節點顏色
+    </label>
+
+    <label>邊的顏色</label>
+    <input id="edge-color" type="color"
+           value="#94a3b8">
+
+    <label>邊的粗細</label>
+    <input id="edge-width" type="range"
+           min="0.2" max="5" step="0.2"
+           value="1.4">
+    <span id="width-value">1.4</span>
+
+    <label>邊的透明度</label>
+    <input id="edge-opacity" type="range"
+           min="0.1" max="1" step="0.1"
+           value="0.5">
+    <span id="opacity-value">50%</span>
+
+</div>
+
+<div class="divider"></div>
+
+      <h3>顯示設定</h3>
+      <label for="size-select">節點大小</label>
+      <select id="size-select"></select>
+      <label for="color-select">節點顏色（家族／分群）</label>
+      <select id="color-select"></select>
+      <label for="person-search">人物搜尋</label>
+      <input id="person-search" list="person-list" placeholder="輸入人物姓名"><datalist id="person-list"></datalist>
+      <button id="find-person">定位人物</button>
+      <label><input type="checkbox" id="show-relations" checked> 顯示關係文字</label>
+      <div id="legend" class="legend-box"></div>
+      <div class="divider"></div>
+      <p class="help">切換分群結果會自動依群組重新排版；點選節點只顯示其鄰近節點（Ego-network）與連線；點選空白處恢復完整網絡。滾輪可縮放、拖曳可移動。</p>
+      <div id="selected-info" class="selected-info" aria-live="polite">點選節點可以查看它的所有資料。</div>
+    </aside>
+    <section class="network-card">
+      <div class="network-header"><strong id="view-title"></strong><span>Interactive Network</span></div>
+      <div id="network" role="img" aria-label="互動式網絡圖"></div>
+    </section>
+  </div>
+</main>
+<footer>李旻昕（412000902）｜由 Google Colab、NetworkX 和 vis-network 產生</footer>
+<script id="network-data" type="application/json">{"nodes": [{"id": "1", "label": "溫若寒", "x": -66.02, "y": 272.6, "values": {"rank": 21.0, "Eigenvector": 0.07739831343720989, "Degree": 5.0, "Betweenness": 0.11832704219899344, "family": "岐山溫氏", "Louvain": "C3", "LPA": "C3", "GN": "C2"}, "originalDegree": 5}, {"id": "2", "label": "溫旭", "x": -118.25, "y": 573.06, "values": {"rank": 39.0, "Eigenvector": 0.02277608115139016, "Degree": 2.0, "Betweenness": 0.0, "family": "岐山溫氏", "Louvain": "C3", "LPA": "C3", "GN": "C2"}, "originalDegree": 2}, {"id": "3", "label": "溫晁", "x": -295.49, "y": 538.51, "values": {"rank": 36.0, "Eigenvector": 0.038646379181841474, "Degree": 4.0, "Betweenness": 0.0336720867208672, "family": "岐山溫氏", "Louvain": "C3", "LPA": "C3", "GN": "C2"}, "originalDegree": 4}, {"id": "4", "label": "溫逐流（化丹手）", "x": -375.68, "y": 331.29, "values": {"rank": 20.0, "Eigenvector": 0.08265806947140299, "Degree": 3.0, "Betweenness": 0.033637727448703074, "family": "岐山溫氏", "Louvain": "C3", "LPA": "C3", "GN": "C2"}, "originalDegree": 3}, {"id": "5", "label": "溫情", "x": -149.98, "y": -11.64, "values": {"rank": 16.0, "Eigenvector": 0.13775302606912307, "Degree": 3.0, "Betweenness": 0.05023809523809522, "family": "岐山溫氏", "Louvain": "C1", "LPA": "C9", "GN": "C2"}, "originalDegree": 3}, {"id": "6", "label": "溫寧（鬼將軍）", "x": -186.47, "y": -290.01, "values": {"rank": 13.0, "Eigenvector": 0.15334299207659946, "Degree": 3.0, "Betweenness": 0.0037446767324816107, "family": "岐山溫氏", "Louvain": "C1", "LPA": "C9", "GN": "C2"}, "originalDegree": 3}, {"id": "7", "label": "王靈嬌", "x": -231.3, "y": 806.83, "values": {"rank": 42.0, "Eigenvector": 0.014072489657508477, "Degree": 2.0, "Betweenness": 0.00853658536585366, "family": "岐山溫氏", "Louvain": "C3", "LPA": "C4", "GN": "C2"}, "originalDegree": 2}, {"id": "8", "label": "金光善", "x": 296.51, "y": 246.3, "values": {"rank": 11.0, "Eigenvector": 0.16048043141847265, "Degree": 10.0, "Betweenness": 0.25961527293844366, "family": "蘭陵金氏", "Louvain": "C2", "LPA": "C1", "GN": "C1"}, "originalDegree": 10}, {"id": "9", "label": "金夫人", "x": 211.82, "y": 498.01, "values": {"rank": 26.0, "Eigenvector": 0.06178929128867307, "Degree": 2.0, "Betweenness": 0.0, "family": "蘭陵金氏", "Louvain": "C2", "LPA": "C1", "GN": "C1"}, "originalDegree": 2}, {"id": "10", "label": "金子軒", "x": 47.69, "y": 358.39, "values": {"rank": 12.0, "Eigenvector": 0.15433466970083307, "Degree": 6.0, "Betweenness": 0.13025212930700736, "family": "蘭陵金氏", "Louvain": "C2", "LPA": "C4", "GN": "C1"}, "originalDegree": 6}, {"id": "11", "label": "金子勛", "x": 288.43, "y": 487.02, "values": {"rank": 27.0, "Eigenvector": 0.06178929128867307, "Degree": 2.0, "Betweenness": 0.0, "family": "蘭陵金氏", "Louvain": "C2", "LPA": "C4", "GN": "C1"}, "originalDegree": 2}, {"id": "12", "label": "金凌", "x": -207.87, "y": 342.51, "values": {"rank": 14.0, "Eigenvector": 0.15236340338206747, "Degree": 3.0, "Betweenness": 0.005691056910569106, "family": "蘭陵金氏", "Louvain": "C1", "LPA": "C5", "GN": "C2"}, "originalDegree": 3}, {"id": "13", "label": "金光瑤（孟瑤）", "x": 254.19, "y": 99.18, "values": {"rank": 17.0, "Eigenvector": 0.11251324330697879, "Degree": 7.0, "Betweenness": 0.1597657762291909, "family": "蘭陵金氏", "Louvain": "C4", "LPA": "C1", "GN": "C1"}, "originalDegree": 7}, {"id": "14", "label": "莫玄羽", "x": 192.43, "y": -67.76, "values": {"rank": 15.0, "Eigenvector": 0.15092673541081697, "Degree": 5.0, "Betweenness": 0.2156896051103368, "family": "蘭陵金氏", "Louvain": "C6", "LPA": "C6", "GN": "C1"}, "originalDegree": 5}, {"id": "15", "label": "秦愫", "x": 454.47, "y": 285.5, "values": {"rank": 25.0, "Eigenvector": 0.06383102837873872, "Degree": 3.0, "Betweenness": 0.0067886178861788615, "family": "蘭陵金氏", "Louvain": "C2", "LPA": "C1", "GN": "C1"}, "originalDegree": 3}, {"id": "16", "label": "秦蒼業", "x": 505.05, "y": 490.6, "values": {"rank": 34.0, "Eigenvector": 0.04174763777462097, "Degree": 2.0, "Betweenness": 0.0, "family": "蘭陵金氏", "Louvain": "C2", "LPA": "C1", "GN": "C1"}, "originalDegree": 2}, {"id": "17", "label": "綿綿", "x": 0.56, "y": 688.76, "values": {"rank": 38.0, "Eigenvector": 0.0330532734234886, "Degree": 2.0, "Betweenness": 0.02506775067750678, "family": "蘭陵金氏", "Louvain": "C3", "LPA": "C4", "GN": "C1"}, "originalDegree": 2}, {"id": "18", "label": "江楓眠", "x": -375.61, "y": -51.09, "values": {"rank": 2.0, "Eigenvector": 0.34227895332313496, "Degree": 6.0, "Betweenness": 0.03022648083623694, "family": "雲夢江氏", "Louvain": "C1", "LPA": "C7", "GN": "C2"}, "originalDegree": 6}, {"id": "19", "label": "虞紫鳶", "x": -533.81, "y": 153.87, "values": {"rank": 7.0, "Eigenvector": 0.18925014815261107, "Degree": 3.0, "Betweenness": 0.0, "family": "雲夢江氏", "Louvain": "C1", "LPA": "C5", "GN": "C2"}, "originalDegree": 3}, {"id": "20", "label": "江厭離", "x": -186.68, "y": 118.63, "values": {"rank": 3.0, "Eigenvector": 0.31686466731173485, "Degree": 6.0, "Betweenness": 0.0981818621757646, "family": "雲夢江氏", "Louvain": "C1", "LPA": "C5", "GN": "C2"}, "originalDegree": 6}, {"id": "21", "label": "江晚吟（江澄）", "x": -337.86, "y": 91.6, "values": {"rank": 4.0, "Eigenvector": 0.30510469615291386, "Degree": 6.0, "Betweenness": 0.07189266356949282, "family": "雲夢江氏", "Louvain": "C1", "LPA": "C5", "GN": "C2"}, "originalDegree": 6}, {"id": "22", "label": "魏無羨（魏嬰）", "x": -143.3, "y": -167.0, "values": {"rank": 1.0, "Eigenvector": 0.4711225678048113, "Degree": 11.0, "Betweenness": 0.4469860627177701, "family": "雲夢江氏", "Louvain": "C1", "LPA": "C7", "GN": "C2"}, "originalDegree": 11}, {"id": "23", "label": "魏長澤", "x": -444.61, "y": -174.71, "values": {"rank": 6.0, "Eigenvector": 0.2091851837799165, "Degree": 3.0, "Betweenness": 0.0, "family": "雲夢江氏", "Louvain": "C1", "LPA": "C7", "GN": "C2"}, "originalDegree": 3}, {"id": "24", "label": "藍曦臣（藍渙）", "x": 286.88, "y": -225.35, "values": {"rank": 18.0, "Eigenvector": 0.09335367717594763, "Degree": 5.0, "Betweenness": 0.047006871854432815, "family": "姑蘇藍氏", "Louvain": "C4", "LPA": "C2", "GN": "C1"}, "originalDegree": 5}, {"id": "25", "label": "藍忘機（藍湛）", "x": 63.75, "y": -370.47, "values": {"rank": 8.0, "Eigenvector": 0.18406965594832664, "Degree": 6.0, "Betweenness": 0.11081542779713509, "family": "姑蘇藍氏", "Louvain": "C4", "LPA": "C2", "GN": "C1"}, "originalDegree": 6}, {"id": "26", "label": "藍啟仁", "x": 282.34, "y": -504.36, "values": {"rank": 28.0, "Eigenvector": 0.05444965919403079, "Degree": 2.0, "Betweenness": 0.0, "family": "姑蘇藍氏", "Louvain": "C4", "LPA": "C2", "GN": "C1"}, "originalDegree": 2}, {"id": "27", "label": "藍翼", "x": -900.0, "y": -507.08, "values": {"rank": 41.0, "Eigenvector": 0.01716600816240658, "Degree": 1.0, "Betweenness": 0.0, "family": "姑蘇藍氏", "Louvain": "C5", "LPA": "C10", "GN": "C3"}, "originalDegree": 1}, {"id": "28", "label": "藍思追（溫苑）", "x": -80.1, "y": -442.31, "values": {"rank": 10.0, "Eigenvector": 0.17242147091091725, "Degree": 4.0, "Betweenness": 0.021044328300425855, "family": "姑蘇藍氏", "Louvain": "C1", "LPA": "C2", "GN": "C2"}, "originalDegree": 4}, {"id": "29", "label": "藍景儀", "x": 62.1, "y": -663.08, "values": {"rank": 23.0, "Eigenvector": 0.06996771137737419, "Degree": 2.0, "Betweenness": 0.0, "family": "姑蘇藍氏", "Louvain": "C1", "LPA": "C2", "GN": "C1"}, "originalDegree": 2}, {"id": "30", "label": "蘇涉", "x": 164.35, "y": -154.75, "values": {"rank": 22.0, "Eigenvector": 0.07653304979814853, "Degree": 3.0, "Betweenness": 0.013216221447928765, "family": "姑蘇藍氏", "Louvain": "C4", "LPA": "C2", "GN": "C1"}, "originalDegree": 3}, {"id": "31", "label": "聶明玦", "x": 496.96, "y": -107.06, "values": {"rank": 31.0, "Eigenvector": 0.04807190516899551, "Degree": 3.0, "Betweenness": 0.012804878048780485, "family": "清河聶氏", "Louvain": "C4", "LPA": "C1", "GN": "C1"}, "originalDegree": 3}, {"id": "32", "label": "聶懷桑", "x": 395.07, "y": -317.78, "values": {"rank": 35.0, "Eigenvector": 0.03905755644118739, "Degree": 2.0, "Betweenness": 0.01173780487804878, "family": "清河聶氏", "Louvain": "C6", "LPA": "C1", "GN": "C1"}, "originalDegree": 2}, {"id": "33", "label": "抱山散人", "x": -644.68, "y": -426.6, "values": {"rank": 19.0, "Eigenvector": 0.08746279021944736, "Degree": 3.0, "Betweenness": 0.04878048780487805, "family": "清修散人", "Louvain": "C5", "LPA": "C10", "GN": "C3"}, "originalDegree": 3}, {"id": "34", "label": "藏色散人", "x": -408.48, "y": -294.62, "values": {"rank": 5.0, "Eigenvector": 0.2524183485377276, "Degree": 5.0, "Betweenness": 0.05560975609756097, "family": "清修散人", "Louvain": "C1", "LPA": "C7", "GN": "C3"}, "originalDegree": 5}, {"id": "35", "label": "曉星塵", "x": -343.38, "y": -442.4, "values": {"rank": 9.0, "Eigenvector": 0.17604810232695506, "Degree": 5.0, "Betweenness": 0.13189024390243903, "family": "清修散人", "Louvain": "C5", "LPA": "C8", "GN": "C3"}, "originalDegree": 5}, {"id": "36", "label": "宋子琛", "x": -489.12, "y": -662.94, "values": {"rank": 33.0, "Eigenvector": 0.04298983018868572, "Degree": 2.0, "Betweenness": 0.0, "family": "其他", "Louvain": "C5", "LPA": "C8", "GN": "C3"}, "originalDegree": 2}, {"id": "37", "label": "薛洋", "x": -324.12, "y": -729.34, "values": {"rank": 32.0, "Eigenvector": 0.04298983018868572, "Degree": 2.0, "Betweenness": 0.0, "family": "其他", "Louvain": "C5", "LPA": "C8", "GN": "C3"}, "originalDegree": 2}, {"id": "38", "label": "孟詩", "x": 510.15, "y": 188.08, "values": {"rank": 29.0, "Eigenvector": 0.05358142284142644, "Degree": 2.0, "Betweenness": 0.0, "family": "其他", "Louvain": "C2", "LPA": "C1", "GN": "C1"}, "originalDegree": 2}, {"id": "39", "label": "莫二娘子", "x": 453.21, "y": 27.63, "values": {"rank": 24.0, "Eigenvector": 0.06490781879611973, "Degree": 3.0, "Betweenness": 0.03504645760743322, "family": "其他", "Louvain": "C6", "LPA": "C6", "GN": "C1"}, "originalDegree": 3}, {"id": "40", "label": "莫大娘子", "x": 748.43, "y": -99.2, "values": {"rank": 40.0, "Eigenvector": 0.019296965780074386, "Degree": 2.0, "Betweenness": 0.0006097560975609756, "family": "其他", "Louvain": "C6", "LPA": "C6", "GN": "C1"}, "originalDegree": 2}, {"id": "41", "label": "莫子淵", "x": 517.51, "y": -250.2, "values": {"rank": 37.0, "Eigenvector": 0.03340978655881102, "Degree": 2.0, "Betweenness": 0.012514518002322882, "family": "其他", "Louvain": "C6", "LPA": "C6", "GN": "C1"}, "originalDegree": 2}, {"id": "42", "label": "秦蒼業之妻", "x": 610.95, "y": 361.38, "values": {"rank": 30.0, "Eigenvector": 0.05222050569226226, "Degree": 3.0, "Betweenness": 0.0006097560975609756, "family": "其他", "Louvain": "C2", "LPA": "C1", "GN": "C1"}, "originalDegree": 3}], "edges": [{"id": 0, "from": "1", "to": "2", "weight": 1.0, "label": "父子", "title": "父子"}, {"id": 1, "from": "1", "to": "3", "weight": 1.0, "label": "父子", "title": "父子"}, {"id": 2, "from": "1", "to": "4", "weight": 1.0, "label": "知遇之恩", "title": "知遇之恩"}, {"id": 3, "from": "1", "to": "5", "weight": 1.0, "label": "醫師", "title": "醫師"}, {"id": 4, "from": "1", "to": "13", "weight": 1.0, "label": "刺殺", "title": "刺殺"}, {"id": 5, "from": "2", "to": "3", "weight": 1.0, "label": "親兄弟", "title": "親兄弟"}, {"id": 6, "from": "3", "to": "4", "weight": 1.0, "label": "主僕", "title": "主僕"}, {"id": 7, "from": "3", "to": "7", "weight": 1.0, "label": "相好", "title": "相好"}, {"id": 8, "from": "4", "to": "21", "weight": 1.0, "label": "化丹", "title": "化丹"}, {"id": 9, "from": "5", "to": "6", "weight": 1.0, "label": "親姐弟", "title": "親姐弟"}, {"id": 10, "from": "5", "to": "22", "weight": 1.0, "label": "救命恩人", "title": "救命恩人"}, {"id": 11, "from": "6", "to": "28", "weight": 1.0, "label": "叔姪", "title": "叔姪"}, {"id": 12, "from": "6", "to": "22", "weight": 1.0, "label": "忠心追隨", "title": "忠心追隨"}, {"id": 13, "from": "7", "to": "17", "weight": 1.0, "label": "加害", "title": "加害"}, {"id": 14, "from": "8", "to": "9", "weight": 1.0, "label": "夫妻", "title": "夫妻"}, {"id": 15, "from": "8", "to": "11", "weight": 1.0, "label": "叔侄", "title": "叔侄"}, {"id": 16, "from": "8", "to": "38", "weight": 1.0, "label": "始亂終棄", "title": "始亂終棄"}, {"id": 17, "from": "8", "to": "39", "weight": 1.0, "label": "始亂終棄", "title": "始亂終棄"}, {"id": 18, "from": "8", "to": "42", "weight": 1.0, "label": "強迫", "title": "強迫"}, {"id": 19, "from": "8", "to": "16", "weight": 1.0, "label": "部屬", "title": "部屬"}, {"id": 20, "from": "8", "to": "13", "weight": 1.0, "label": "私生子", "title": "私生子"}, {"id": 21, "from": "8", "to": "14", "weight": 1.0, "label": "私生子", "title": "私生子"}, {"id": 22, "from": "8", "to": "15", "weight": 1.0, "label": "私生女", "title": "私生女"}, {"id": 23, "from": "8", "to": "10", "weight": 1.0, "label": "嫡子", "title": "嫡子"}, {"id": 24, "from": "9", "to": "10", "weight": 1.0, "label": "母子", "title": "母子"}, {"id": 25, "from": "10", "to": "11", "weight": 1.0, "label": "堂兄弟", "title": "堂兄弟"}, {"id": 26, "from": "10", "to": "17", "weight": 1.0, "label": "主僕", "title": "主僕"}, {"id": 27, "from": "10", "to": "20", "weight": 1.0, "label": "夫妻", "title": "夫妻"}, {"id": 28, "from": "10", "to": "12", "weight": 1.0, "label": "父子", "title": "父子"}, {"id": 29, "from": "12", "to": "20", "weight": 1.0, "label": "母子", "title": "母子"}, {"id": 30, "from": "12", "to": "21", "weight": 1.0, "label": "舅甥", "title": "舅甥"}, {"id": 31, "from": "13", "to": "38", "weight": 1.0, "label": "母子", "title": "母子"}, {"id": 32, "from": "13", "to": "15", "weight": 1.0, "label": "夫妻", "title": "夫妻"}, {"id": 33, "from": "13", "to": "31", "weight": 1.0, "label": "結義兄弟", "title": "結義兄弟"}, {"id": 34, "from": "13", "to": "24", "weight": 1.0, "label": "結義兄弟", "title": "結義兄弟"}, {"id": 35, "from": "13", "to": "30", "weight": 1.0, "label": "忠心追隨", "title": "忠心追隨"}, {"id": 36, "from": "14", "to": "39", "weight": 1.0, "label": "母子", "title": "母子"}, {"id": 37, "from": "14", "to": "41", "weight": 1.0, "label": "表兄弟", "title": "表兄弟"}, {"id": 38, "from": "14", "to": "22", "weight": 1.0, "label": "獻舍", "title": "獻舍"}, {"id": 39, "from": "14", "to": "32", "weight": 1.0, "label": "刺激獻舍", "title": "刺激獻舍"}, {"id": 40, "from": "15", "to": "42", "weight": 1.0, "label": "母女", "title": "母女"}, {"id": 41, "from": "16", "to": "42", "weight": 1.0, "label": "夫妻", "title": "夫妻"}, {"id": 42, "from": "18", "to": "19", "weight": 1.0, "label": "夫妻", "title": "夫妻"}, {"id": 43, "from": "18", "to": "23", "weight": 1.0, "label": "主僕", "title": "主僕"}, {"id": 44, "from": "18", "to": "34", "weight": 1.0, "label": "暗戀", "title": "暗戀"}, {"id": 45, "from": "18", "to": "21", "weight": 1.0, "label": "父子", "title": "父子"}, {"id": 46, "from": "18", "to": "22", "weight": 1.0, "label": "收養", "title": "收養"}, {"id": 47, "from": "18", "to": "20", "weight": 1.0, "label": "父女", "title": "父女"}, {"id": 48, "from": "19", "to": "20", "weight": 1.0, "label": "母女", "title": "母女"}, {"id": 49, "from": "19", "to": "21", "weight": 1.0, "label": "母子", "title": "母子"}, {"id": 50, "from": "20", "to": "21", "weight": 1.0, "label": "親姐弟", "title": "親姐弟"}, {"id": 51, "from": "20", "to": "22", "weight": 1.0, "label": "師姐弟", "title": "師姐弟"}, {"id": 52, "from": "21", "to": "22", "weight": 1.0, "label": "師兄弟、剖丹", "title": "師兄弟、剖丹"}, {"id": 53, "from": "22", "to": "34", "weight": 1.0, "label": "母子", "title": "母子"}, {"id": 54, "from": "22", "to": "25", "weight": 1.0, "label": "戀人", "title": "戀人"}, {"id": 55, "from": "22", "to": "35", "weight": 1.0, "label": "同門師叔侄", "title": "同門師叔侄"}, {"id": 56, "from": "22", "to": "28", "weight": 1.0, "label": "撫育", "title": "撫育"}, {"id": 57, "from": "22", "to": "23", "weight": 1.0, "label": "父子", "title": "父子"}, {"id": 58, "from": "23", "to": "34", "weight": 1.0, "label": "夫妻", "title": "夫妻"}, {"id": 59, "from": "24", "to": "26", "weight": 1.0, "label": "叔侄", "title": "叔侄"}, {"id": 60, "from": "24", "to": "25", "weight": 1.0, "label": "親兄弟", "title": "親兄弟"}, {"id": 61, "from": "24", "to": "30", "weight": 1.0, "label": "門徒", "title": "門徒"}, {"id": 62, "from": "24", "to": "31", "weight": 1.0, "label": "結義兄弟", "title": "結義兄弟"}, {"id": 63, "from": "25", "to": "29", "weight": 1.0, "label": "師徒", "title": "師徒"}, {"id": 64, "from": "25", "to": "30", "weight": 1.0, "label": "嫉妒模仿", "title": "嫉妒模仿"}, {"id": 65, "from": "25", "to": "28", "weight": 1.0, "label": "收養", "title": "收養"}, {"id": 66, "from": "25", "to": "26", "weight": 1.0, "label": "叔侄", "title": "叔侄"}, {"id": 67, "from": "27", "to": "33", "weight": 1.0, "label": "好友", "title": "好友"}, {"id": 68, "from": "28", "to": "29", "weight": 1.0, "label": "同門", "title": "同門"}, {"id": 69, "from": "31", "to": "32", "weight": 1.0, "label": "親兄弟", "title": "親兄弟"}, {"id": 70, "from": "33", "to": "34", "weight": 1.0, "label": "師徒", "title": "師徒"}, {"id": 71, "from": "33", "to": "35", "weight": 1.0, "label": "師徒", "title": "師徒"}, {"id": 72, "from": "34", "to": "35", "weight": 1.0, "label": "同門", "title": "同門"}, {"id": 73, "from": "35", "to": "36", "weight": 1.0, "label": "摯友", "title": "摯友"}, {"id": 74, "from": "35", "to": "37", "weight": 1.0, "label": "依賴迫害", "title": "依賴迫害"}, {"id": 75, "from": "36", "to": "37", "weight": 1.0, "label": "殺害弄瞎", "title": "殺害弄瞎"}, {"id": 76, "from": "39", "to": "40", "weight": 1.0, "label": "同父異母姊妹", "title": "同父異母姊妹"}, {"id": 77, "from": "40", "to": "41", "weight": 1.0, "label": "母子", "title": "母子"}], "directed": false, "numericColumns": ["Eigenvector", "Degree", "Betweenness"], "colorColumns": ["family", "Louvain", "LPA", "GN"], "categoryOrder": {"family": ["蘭陵金氏", "其他", "姑蘇藍氏", "岐山溫氏", "雲夢江氏", "清修散人", "清河聶氏", "其他"], "Louvain": ["C1", "C2", "C3", "C4", "C5", "C6"], "LPA": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10"], "GN": ["C1", "C2", "C3"]}, "defaultSize": "Eigenvector"}</script>
+</body>
+</html>
